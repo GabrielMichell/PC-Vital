@@ -4,7 +4,7 @@ Aplicativo para Windows que mede **tudo** do computador em tempo real:
 temperaturas, uso de CPU/GPU, memória RAM e VRAM, discos, rede,
 ventoinhas, voltagens, energia, bateria e processos.
 
-**Por Gabriel Michel** · Licença MIT · v3.4.3
+**Por Gabriel Michel** · Licença MIT · v3.4.4
 
 ## Como usar
 
@@ -15,6 +15,12 @@ ventoinhas, voltagens, energia, bateria e processos.
 
 Não precisa instalar nada — é um executável único, já com tudo dentro.
 Windows 10/11 64 bits.
+
+## Novidades da v3.4.4
+
+- 🐛 Correção: o botão de reiniciar ao ativar a temperatura da CPU não
+  fazia nada — agora fecha e reabre o app de verdade.
+- Título dos cartões sem sobrepor o "detalhes ›".
 
 ## Novidades da v3.4.3
 

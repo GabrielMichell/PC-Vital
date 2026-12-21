@@ -1,4 +1,4 @@
-PC Vital — Monitor Completo do PC (v3.4.3)
+PC Vital — Monitor Completo do PC (v3.4.4)
 Por Gabriel Michel
 
 COMO USAR
@@ -32,6 +32,11 @@ O QUE ELE MEDE
 - Gráficos ao vivo de CPU, GPU, RAM e temperaturas
 - Informações do sistema: placa-mãe, BIOS, pentes de RAM, discos, drivers
 - Tempo que o PC está ligado
+
+NOVO NA V3.4.4
+- Correção: o botão "Reiniciar o PC Vital agora" (ao ativar a temperatura
+  da CPU) não fazia nada. Agora ele fecha e reabre o app de verdade.
+- Título dos cartões não fica mais por cima do "detalhes ›".
 
 NOVO NA V3.4.3
 - Atualização automática: o app confere sozinho no GitHub ao abrir (e a
