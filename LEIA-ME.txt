@@ -1,0 +1,130 @@
+PC Vital — Monitor Completo do PC (v3.4.2)
+Por Gabriel Michel
+
+COMO USAR
+1. Extraia o zip.
+2. Abra o PcVital.exe.
+3. O Windows vai pedir permissão de administrador — clique em "Sim".
+   Isso é necessário para ler temperaturas, voltagens e ventoinhas
+   direto do hardware. Sem isso, vários sensores não aparecem.
+4. Se o Windows mostrar "O Windows protegeu o seu PC" (SmartScreen),
+   clique em "Mais informações" e depois "Executar assim mesmo".
+   Isso acontece porque o programa é novo e não tem assinatura digital paga.
+
+Não precisa instalar nada: o programa já vem completo num arquivo só.
+Funciona no Windows 10 e 11 (64 bits).
+
+O QUE ELE MEDE
+- Processador: uso %, temperatura, clock (GHz) e consumo (W)
+- Placa de vídeo: uso %, temperatura, clock, consumo e memória VRAM
+- Memória RAM: uso %, GB usados de GB totais
+- Armazenamento: espaço usado/livre e temperatura do SSD/HD
+- SAÚDE do SSD/HD/NVMe: % de vida útil restante, desgaste, horas de uso,
+  erros de leitura/escrita, setores defeituosos (S.M.A.R.T.), previsão de
+  falha e veredito com recomendação — cartão na visão geral e aba própria
+  "Saúde dos discos", com alerta se algum disco estiver em risco
+- Rede: download e upload em tempo real, IP, velocidade do link
+- Ventoinhas: rotação em RPM
+- Energia e bateria (em notebook): carga % e consumo
+- TODOS os sensores do PC numa lista com busca: temperaturas,
+  voltagens, clocks, uso, energia, nível, taxa — com mínimo e máximo
+- Processos: os que mais usam CPU e memória
+- Gráficos ao vivo de CPU, GPU, RAM e temperaturas
+- Informações do sistema: placa-mãe, BIOS, pentes de RAM, discos, drivers
+- Tempo que o PC está ligado
+
+NOVO NA V3.4.2
+- Aba Atualizações removida a pedido (não ficou boa).
+
+NOVO NA V3.3
+- Nova aba 📜 Histórico: travamentos do PC, jogos/programas que fecharam,
+  tela azul, driver de vídeo e erros de disco dos últimos 30 dias, com
+  data/hora e o porquê em linguagem simples.
+- Cabeçalho com cor sólida uniforme (sem retângulo em tela cheia), botão
+  do GitHub sempre legível em qualquer tema e um programa/ícone só.
+
+NOVO NA V3.2
+- Topo uniforme sem retângulos perdidos + GitHub do Gabriel clicável no
+  canto superior direito.
+- Grade (linhas e colunas) em todas as tabelas.
+- Botão Salvar aplica tema/cor em tempo real, sem reiniciar nem fechar.
+- Rolagem das Configurações sem pular; revisão geral anti-piscada.
+- Clicar num disco em "Discos e internet" mostra o que ocupa espaço nele,
+  pastas maiores primeiro (clique duplo abre a pasta).
+
+NOVO NA V3.1
+- Uma cópia só do app: aplicar configuração não abre mais outra janela.
+- Configurações em lista única para baixo, com botão 💾 Salvar que aplica
+  tema e cor na hora, sem reiniciar o programa.
+- Limite do alerta de temperatura mostrando o valor ao arrastar.
+- Visual mais claro: topo com cor viva e fundo menos escuro.
+- Todas as opções das Configurações revisadas uma a uma.
+
+NOVO NA V3.0.1
+- Aba Configurações refeita no estilo lista com interruptores (liga/desliga),
+  título e explicação de cada opção — os controles da v3.0.0 não apareciam.
+
+NOVO NA V3.0
+- Aba ⚙️ Configurações: iniciar com o Windows, iniciar minimizado, fechar
+  para a bandeja, tema escuro/claro, cor do app (roxo, rosa, ciano, verde,
+  laranja), velocidade de atualização, sempre no topo, alertas com limite
+  de temperatura e som, °C/°F, restaurar padrão — tudo salvo. Relatório,
+  CSV e copiar resumo moram lá agora; o topo do app ficou limpo.
+- Aba Meu PC completa: resumo geral com avisos, discos com saúde, internet
+  com IP, tela, som, dispositivos USB conectados, idade do Windows e botão
+  de copiar o resumo do PC.
+- Legendas de cor certas em cada janela (saúde, temperatura, uso), sem
+  legenda onde não faz sentido; cartão de saúde crítica fica vermelho;
+  ícones dos programas em todas as telas; abas legíveis e topo uniforme.
+
+NOVO NA V2.1
+- Legenda das cores em todas as janelas: verde = baixo, amarelo = médio,
+  laranja = alto, vermelho = muito alto. "Saúde boa" agora é verde.
+- Fim do espaço branco no topo das tabelas.
+- As janelas não piscam mais: atualizam os valores no lugar.
+- Gráficos separados em cartões (processador, placa de vídeo, memória e
+  temperaturas), cada um com o valor atual bem grande e o estado
+  (Tranquilo, Trabalhando, Pesado...).
+- TUDO em tempo real: todas as abas atualizam a cada segundo.
+- Ícones dos programas também na aba Programas.
+
+NOVO NA V2.0 — FEITO PARA LEIGOS
+- O app inteiro foi refeito em linguagem simples, com muitos ícones e cores:
+  estados claros de "Saúde boa", "Atenção" e "Saúde crítica".
+- Aba "Saúde dos discos": cada disco vira um cartão bonito com a saúde em
+  destaque e a explicação do que fazer, sem textão técnico.
+- Aba "Meu PC": as peças do computador em cartões (processador, placa de
+  vídeo, memória, placa-mãe, Windows), fáceis de entender.
+- Aba "Discos e internet": espaço livre e velocidade em cartões.
+- As janelas de detalhes agora são iguais ao Gerenciador de Tarefas do
+  Windows: colunas de cada recurso, ícone de cada programa e células
+  coloridas de amarelo/laranja nos programas que mais consomem.
+  Clique no título de uma coluna para ordenar.
+- Se a temperatura do processador não aparecer, surge um botão laranja
+  "Ativar temperatura da CPU" no topo: ele baixa e instala o driver
+  oficial PawnIO (gratuito, o mesmo do LibreHardwareMonitor) com um clique.
+
+CARTÕES CLICÁVEIS
+Clique em qualquer cartão da visão geral para abrir os detalhes dele:
+- Memória RAM: cada programa e quanto de RAM ele está usando
+- Processador / Processos: quem mais está usando CPU
+- Placa de vídeo / VRAM: quem mais está usando a GPU e a memória dela
+- Rede: cada adaptador, download/upload e totais
+- Armazenamento / Saúde: discos, espaço e vida útil
+- Temperaturas, ventoinhas e energia: todos os sensores daquele tipo
+Na janela de detalhes dá para filtrar pelo nome e ordenar por
+maior uso, menor uso ou nome. Atualiza ao vivo.
+
+EXTRAS
+- Alerta quando algum componente passa de 92 °C
+- Ícone na bandeja (perto do relógio) mostrando CPU/GPU/RAM
+- Botão "Fixar no topo" para deixar a janela sempre visível
+- Atualização a cada 0,5s / 1s / 2s / 5s
+- Exportar relatório completo (.txt) e histórico (.csv)
+
+OBSERVAÇÕES
+- Quais sensores aparecem depende do seu hardware: cada placa-mãe,
+  processador e placa de vídeo expõe um conjunto diferente.
+- O código-fonte completo está na pasta "codigo-fonte" (C# / .NET 8,
+  usando a biblioteca de código aberto LibreHardwareMonitor).
+- Licença MIT: pode usar, copiar e modificar, mantendo os créditos.
