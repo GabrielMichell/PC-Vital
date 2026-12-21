@@ -10,9 +10,9 @@
     <RootNamespace>PcVital</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>app.ico</ApplicationIcon>
-    <Version>3.4.3</Version>
-    <AssemblyVersion>3.4.3.0</AssemblyVersion>
-    <FileVersion>3.4.3.0</FileVersion>
+    <Version>3.4.4</Version>
+    <AssemblyVersion>3.4.4.0</AssemblyVersion>
+    <FileVersion>3.4.4.0</FileVersion>
     <Authors>Gabriel Michel</Authors>
     <Description>Monitor completo do PC: temperaturas, uso de CPU, GPU, memória, discos, rede, ventoinhas, voltagens e processos.</Description>
     <PublishSingleFile>true</PublishSingleFile>

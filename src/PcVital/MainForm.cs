@@ -2022,8 +2022,24 @@ public sealed class MainForm : Form
 
     private void RestartApp()
     {
-        // sem reiniciar: aplica na hora (driver pede reabrir manualmente)
-        ApplyAppearanceLive();
+        // reinicia de verdade: um script espera este processo fechar
+        // (liberando a trava de instância única) e reabre o app
+        try
+        {
+            string exe = Application.ExecutablePath.Replace("'", "''");
+            string script =
+                $"try {{ Wait-Process -Id {Environment.ProcessId} -Timeout 30 }} catch {{}}; " +
+                $"Start-Sleep -Milliseconds 400; Start-Process -FilePath '{exe}'";
+            Process.Start(new ProcessStartInfo("powershell.exe",
+                $"-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command \"{script}\"")
+            {
+                UseShellExecute = false,
+                CreateNoWindow = true
+            });
+        }
+        catch { }
+        _exiting = true;
+        Close();
     }
 
     public void CloseForRebuild()
@@ -2366,10 +2382,10 @@ public sealed class MainForm : Form
             {
                 Text = title,
                 ForeColor = accent,
-                Font = new Font("Segoe UI", 11f, FontStyle.Bold),
+                Font = new Font("Segoe UI", title.Length > 15 ? 10f : 11f, FontStyle.Bold),
                 AutoSize = false,
-                Location = new Point(62, 20),
-                Size = new Size(196, 28),
+                Location = new Point(62, 14),
+                Size = new Size(128, 40),
                 BackColor = Color.Transparent,
                 Cursor = Cursors.Hand
             };
