@@ -16,6 +16,7 @@ public sealed class AppSettings
     public int AlertTempC { get; set; } = 92;
     public bool AlertSound { get; set; }
     public bool Fahrenheit { get; set; }
+    public bool CheckUpdates { get; set; } = true;
 
     private static string FilePath => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),

@@ -23,6 +23,10 @@ public sealed class MainForm : Form
 
     private readonly AppSettings _settings = AppSettings.Load();
     private bool _exiting;
+    private static bool _updateCheckStarted;
+    private Updater.UpdateInfo? _pendingUpdate;
+    private readonly System.Windows.Forms.Timer _updateTimer =
+        new() { Interval = 6 * 60 * 60 * 1000 }; // confere de novo a cada 6 horas
 
     private void ApplyPalette()
     {
@@ -119,10 +123,21 @@ public sealed class MainForm : Form
                 var cards = HardwareMonitor.SystemCards();
                 BeginInvoke(() => FillSystemCards(cards));
             });
+            if (_settings.CheckUpdates && !_updateCheckStarted)
+            {
+                _updateCheckStarted = true;
+                _ = CheckForUpdatesAsync(manual: false);
+            }
+            _updateTimer.Tick += (_, _) =>
+            {
+                if (_settings.CheckUpdates) _ = CheckForUpdatesAsync(manual: false);
+            };
+            _updateTimer.Start();
         };
         FormClosed += (_, _) =>
         {
             _timer.Stop();
+            _updateTimer.Stop();
             _tray.Visible = false;
             _tray.Dispose();
             _monitor.Dispose();
@@ -467,6 +482,137 @@ public sealed class MainForm : Form
         menu.Items.Add("Sair", null, (_, _) => { _exiting = true; Close(); });
         _tray.ContextMenuStrip = menu;
         _tray.DoubleClick += (_, _) => { Show(); WindowState = FormWindowState.Normal; Activate(); };
+        _tray.BalloonTipClicked += (_, _) =>
+        {
+            Show(); WindowState = FormWindowState.Normal; Activate();
+            if (_pendingUpdate != null)
+            {
+                var info = _pendingUpdate;
+                _pendingUpdate = null;
+                PromptUpdate(info);
+            }
+        };
+    }
+
+    // ---------------- atualização automática (GitHub) ----------------
+    private async Task CheckForUpdatesAsync(bool manual)
+    {
+        try
+        {
+            var info = await Updater.CheckAsync();
+            if (IsDisposed) return;
+            if (info == null)
+            {
+                if (manual)
+                    MessageBox.Show(
+                        $"Você já está na versão mais nova do PC Vital ({Updater.CurrentVersionText}). ✅",
+                        "PC Vital", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (!Visible)
+            {
+                // minimizado na bandeja: avisa pelo balãozinho, sem abrir janela do nada
+                _pendingUpdate = info;
+                _tray.ShowBalloonTip(8000, "🔄 PC Vital tem atualização!",
+                    $"Saiu a versão {info.Tag} (você está na {Updater.CurrentVersionText}). " +
+                    "Clique aqui para atualizar.",
+                    ToolTipIcon.Info);
+                return;
+            }
+            PromptUpdate(info);
+        }
+        catch
+        {
+            if (manual && !IsDisposed)
+                MessageBox.Show(
+                    "Não consegui conferir atualizações agora. 😕\n" +
+                    "Verifique sua internet e tente de novo daqui a pouco.",
+                    "PC Vital", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+    }
+
+    private void PromptUpdate(Updater.UpdateInfo info)
+    {
+        string notes = info.Notes.Trim();
+        if (notes.Length > 500) notes = notes[..500].TrimEnd() + "…";
+        string msg =
+            $"🔄 Tem atualização do PC Vital!\n\n" +
+            $"Você está na {Updater.CurrentVersionText} e saiu a {info.Tag}." +
+            (notes.Length > 0 ? $"\n\n{notes}" : "") +
+            "\n\nQuer atualizar agora? Eu baixo a versão nova, troco o programa " +
+            "e reabro já atualizado — suas configurações ficam como estão.";
+        var r = MessageBox.Show(msg, "Atualização do PC Vital",
+            MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+        if (r == DialogResult.Yes) _ = InstallUpdateAsync(info);
+    }
+
+    private async Task InstallUpdateAsync(Updater.UpdateInfo info)
+    {
+        var form = new Form
+        {
+            Text = "Atualizando o PC Vital…",
+            Size = new Size(460, 170),
+            StartPosition = FormStartPosition.CenterScreen,
+            FormBorderStyle = FormBorderStyle.FixedDialog,
+            MaximizeBox = false,
+            MinimizeBox = false,
+            ControlBox = false,
+            BackColor = Bg,
+            ForeColor = TextMain,
+            Font = new Font("Segoe UI", 10.5f),
+            TopMost = true
+        };
+        var label = new Label
+        {
+            Text = $"Baixando o PC Vital {info.Tag}…",
+            Dock = DockStyle.Top,
+            Height = 60,
+            Padding = new Padding(18, 16, 18, 0)
+        };
+        var bar = new ProgressBar
+        {
+            Dock = DockStyle.Top,
+            Height = 26,
+            Margin = new Padding(18, 0, 18, 0),
+            Style = ProgressBarStyle.Continuous
+        };
+        var barWrap = new Panel { Dock = DockStyle.Top, Height = 44, Padding = new Padding(18, 4, 18, 0) };
+        bar.Dock = DockStyle.Fill;
+        barWrap.Controls.Add(bar);
+        form.Controls.Add(barWrap);
+        form.Controls.Add(label);
+        form.Show(this);
+        try
+        {
+            var progress = new Progress<(int percent, string text)>(p =>
+            {
+                bar.Value = Math.Clamp(p.percent, 0, 100);
+                label.Text = p.text;
+            });
+            await Updater.DownloadAndPrepareAsync(info, progress);
+            label.Text = "Pronto! Reabrindo já na versão nova… 🚀";
+            bar.Value = 100;
+            await Task.Delay(700);
+            _exiting = true;
+            form.Close();
+            Close(); // o script troca o exe e reabre o app atualizado
+        }
+        catch (Exception ex)
+        {
+            form.Close();
+            var r = MessageBox.Show(
+                "Não consegui baixar a atualização. 😕\n" + ex.Message +
+                "\n\nQuer abrir a página de downloads no GitHub para baixar manualmente?",
+                "PC Vital", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            if (r == DialogResult.Yes)
+            {
+                try
+                {
+                    Process.Start(new ProcessStartInfo(info.PageUrl) { UseShellExecute = true });
+                }
+                catch { }
+            }
+        }
     }
 
     private static bool IsAdmin()
@@ -1706,6 +1852,15 @@ public sealed class MainForm : Form
         };
         tempRow.Controls.Add(tempBar);
 
+        SectionHeader("🔄 Atualizações");
+        ToggleRow("🔄 Avisar quando tiver versão nova",
+            $"O app confere sozinho no GitHub ao abrir (e a cada 6 horas) e te avisa. " +
+            $"Você está na versão {Updater.CurrentVersionText}.",
+            _settings.CheckUpdates, v => _settings.CheckUpdates = v);
+        ButtonRow("🔍 Procurar atualização agora",
+            "Confere na hora se saiu uma versão nova no GitHub.",
+            "🔍 Procurar", () => _ = CheckForUpdatesAsync(manual: true));
+
         SectionHeader("📄 Relatórios");
         ButtonRow("📄 Relatório completo",
             "Gera um arquivo de texto com tudo sobre o seu PC.",
@@ -1738,6 +1893,7 @@ public sealed class MainForm : Form
                 _settings.AlertTempC = fresh.AlertTempC;
                 _settings.AlertSound = fresh.AlertSound;
                 _settings.Fahrenheit = fresh.Fahrenheit;
+                _settings.CheckUpdates = fresh.CheckUpdates;
                 _settings.Save();
                 TopMost = false;
                 _timer.Interval = _settings.IntervalMs;
