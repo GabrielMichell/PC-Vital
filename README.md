@@ -1,4 +1,4 @@
-# 🩺 PC Vital — Monitor Completo do PC
+# <img src="logo.png" width="34" align="center" alt="Logo do PC Vital"> PC Vital — Monitor Completo do PC
 
 Aplicativo para Windows que mede **tudo** do computador em tempo real:
 temperaturas, uso de CPU/GPU, memória RAM e VRAM, discos, rede,
