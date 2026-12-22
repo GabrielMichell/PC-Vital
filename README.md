@@ -4,7 +4,13 @@ Aplicativo para Windows que mede **tudo** do computador em tempo real:
 temperaturas, uso de CPU/GPU, memória RAM e VRAM, discos, rede,
 ventoinhas, voltagens, energia, bateria e processos.
 
-**Por Gabriel Michel** · Licença MIT · v3.6.3
+**Por Gabriel Michel** · Licença MIT · v3.6.4
+
+![Tela inicial do PC Vital](screenshots/01-inicio.png)
+
+![Aba Alertas](screenshots/02-alertas.png)
+
+![Aba Gráficos](screenshots/03-graficos.png)
 
 ## Como usar
 
