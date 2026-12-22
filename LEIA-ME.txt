@@ -1,4 +1,4 @@
-PC Vital — Monitor Completo do PC (v3.4.4)
+PC Vital — Monitor Completo do PC (v3.6.3)
 Por Gabriel Michel
 
 COMO USAR
@@ -32,6 +32,72 @@ O QUE ELE MEDE
 - Gráficos ao vivo de CPU, GPU, RAM e temperaturas
 - Informações do sistema: placa-mãe, BIOS, pentes de RAM, discos, drivers
 - Tempo que o PC está ligado
+
+NOVO NA V3.6.3
+- Logo da maleta em alta qualidade em todos os lugares.
+
+NOVO NA V3.6.2
+- Logo original da maleta recortada sem o fundo branco, usada
+  em todos os lugares (cabeçalho, ícone e barra de tarefas).
+
+NOVO NA V3.6.1
+- Logo da maleta refeita em alta qualidade, só a maleta, sem
+  quadrado nem manchas, no tamanho certo em tudo.
+- Sino na aba Alertas e SSD/HD identificados nos alertas.
+- Aviso de atualização mostra o que mudou na versão nova.
+
+NOVO NA V3.6.0
+- Nova aba Alertas (sino): temperatura alta, disco cheio, disco
+  em risco e sensor não detectado, tudo num lugar só.
+- Logo só a maleta, sem retângulo nem linha branca, maior no
+  cabeçalho e no ícone do programa.
+- Ícones em alta qualidade e alinhados nas Configurações.
+
+NOVO NA V3.5.9
+- Logo maior no cabeçalho e no ícone do programa, sem listra branca.
+- Ícones das Configurações todos diferentes.
+- SSD/HD identificados também na aba Discos e internet.
+- Banner em tela cheia com mais plaquinhas; cartões da tela
+  inicial crescem para preencher a janela grande.
+
+NOVO NA V3.5.8
+- Mais plaquinhas no banner em tela cheia.
+- Telas de detalhes e de espaço em disco no visual novo, sem
+  ícones antigos; ícones das Configurações refeitos.
+- Logo nova da maleta vermelha em tudo.
+
+NOVO NA V3.5.6
+- Banner refeito: plaquinhas se adaptam ao espaço em qualquer
+  tamanho de janela, sem duplicar nem cortar.
+- Logo multicolorida nova.
+- Ícones centralizados e novos no Meu PC (Windows, placa-mãe, som,
+  dispositivos, calendário, tela) e HD/SSD na Saúde dos discos.
+
+NOVO NA V3.5.5
+- Banner corrigido em janela pequena e tela cheia.
+- Ícones novos e inteiros em tudo; placa de vídeo moderna,
+  Processos e Tempo ligado com ícones próprios, Início e Meu PC
+  sem a logo do projeto.
+- Logo em rosa/laranja, com destaque.
+- Barrinha de baixo alterna entre os avisos quando há mais de um.
+
+NOVO NA V3.5.2
+- Banner corrigido em tela cheia e cabeçalho mais alto.
+- Ícones das plaquinhas do banner em todos os lugares: cartões,
+  abas, gráficos e cartões de informação.
+- Cartão do GitHub sem o retângulo em volta.
+
+NOVO NA V3.5.1
+- Banner no cabeçalho com ícones de peças de PC.
+- Subtítulo não invade mais o cartão do GitHub em janela menor.
+- Linhas/colunas das tabelas bem mais visíveis.
+
+NOVO NA V3.5.0
+- Visual novo: logo nova (monitor com velocímetro) no ícone e no
+  cabeçalho, cartão de autor com foto e @ do GitHub, e abas
+  arredondadas e coloridas.
+- Atualizador mais confiável: não depende mais da consulta com limite
+  do GitHub, então o aviso de versão nova não some.
 
 NOVO NA V3.4.4
 - Correção: o botão "Reiniciar o PC Vital agora" (ao ativar a temperatura
