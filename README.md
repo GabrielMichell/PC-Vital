@@ -16,6 +16,20 @@ ventoinhas, voltagens, energia, bateria e processos.
 Não precisa instalar nada — é um executável único, já com tudo dentro.
 Windows 10/11 64 bits.
 
+## Novidades da v3.6.3
+
+- 🧰 Logo oficial da maleta vermelha, recortada sem fundo branco e em
+  alta qualidade em todos os lugares: cabeçalho, ícone do programa,
+  barra de tarefas e bandeja.
+- 🔔 Nova aba **Alertas**, com sino: temperatura alta, disco cheio,
+  disco em risco e sensor não detectado, tudo num lugar só — com
+  SSD/HD identificados pelo ícone em todas as telas.
+- 🌈 Banner com plaquinhas de peças de PC (mais em tela cheia),
+  ícones em alta qualidade todos diferentes e alinhados, e cartões
+  que crescem para preencher a janela grande.
+- 🔄 O aviso de atualização agora mostra **o que mudou** na versão
+  nova antes de perguntar se quer atualizar.
+
 ## Novidades da v3.5.2
 
 - 🌈 Banner corrigido em tela cheia, cabeçalho mais alto e ícones das
@@ -28,8 +42,8 @@ Windows 10/11 64 bits.
 
 ## Novidades da v3.5.0
 
-- 🎨 Visual novo: logo nova no ícone e no cabeçalho, cartão de autor
-  com foto e @ do GitHub, abas arredondadas e coloridas.
+- 🎨 Visual novo: cartão de autor com foto e @ do GitHub, abas
+  arredondadas e coloridas.
 - 🔄 Atualizador mais confiável, sem depender da consulta com limite
   do GitHub.
 
