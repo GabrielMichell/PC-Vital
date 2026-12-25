@@ -8,7 +8,7 @@ ventoinhas, voltagens, energia, bateria e processos.
 
 ![Tela inicial do PC Vital](screenshots/01-inicio.png)
 
-![Aba Alertas](screenshots/02-alertas.png)
+![Aba Saúde dos discos](screenshots/02-saude-dos-discos.png)
 
 ![Aba Gráficos](screenshots/03-graficos.png)
 
